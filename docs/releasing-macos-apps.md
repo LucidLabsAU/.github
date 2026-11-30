@@ -42,6 +42,10 @@ API key) fails the run instead of shipping something half-signed.
 
 ### App extensions (widgets)
 
+When the package is not at the repository root (for example a repo that also
+holds a Windows build), pass `working-directory: apple`. Path inputs are then
+relative to that directory; the `dist/` output stays at the repository root.
+
 SwiftPM has no app-extension product type, so an extension such as a WidgetKit
 widget is built as an ordinary executable target, linked the way Xcode links
 extensions (`-e _NSExtensionMain`, `-application_extension`). The workflow

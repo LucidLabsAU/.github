@@ -18,6 +18,13 @@ name: macOS app release
 on:
   workflow_call:
     inputs:
+      working-directory:
+        description: >-
+          Directory holding Package.swift, relative to the repository root. Path inputs
+          (entitlements, info-plist, app-extensions, icon) are relative to it.
+        required: false
+        type: string
+        default: "."
       app-name:
         description: Bundle and artefact name, e.g. Sitrep (produces Sitrep.app)
         required: true
@@ -101,6 +108,9 @@ jobs:
     environment: ${{ inputs.environment }}
     permissions:
       contents: write
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
     env:
       APP_NAME: ${{ inputs.app-name }}
       EXECUTABLE: ${{ inputs.executable }}
@@ -111,7 +121,8 @@ jobs:
       ICON: ${{ inputs.icon }}
       DRY_RUN: ${{ inputs.dry-run }}
       HAS_APP_CERT: ${{ secrets.DEVELOPER_ID_APP_P12_BASE64 != '' }}
-      DIST: dist
+      # Absolute so the artefact upload (workspace-relative) finds it whatever the working directory.
+      DIST: ${{ github.workspace }}/dist
     steps:
       - name: Check out
         # SHA-pinned: actions/checkout v7.0.1
