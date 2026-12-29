@@ -237,10 +237,10 @@ jobs:
   setup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '9.0.x'
+          global-json-file: global.json
       - run: dotnet restore
 ```
 
@@ -326,7 +326,16 @@ updates:
       - "LucidLabsAU/developers"
 ```
 
-**Adapt `package-ecosystem`** for your stack: `npm`, `pip`, `nuget`, `github-actions`, `docker`.
+**Adapt `package-ecosystem`** for your stack: `npm`, `pip`, `nuget`, `dotnet-sdk`, `github-actions`, `docker`.
+
+**.NET repos need `dotnet-sdk` as well as `nuget`.** Self-contained apps bundle the runtime that ships with the SDK pinned in `global.json`, and `nuget` does not update that pin:
+
+```yaml
+  - package-ecosystem: "dotnet-sdk"
+    directory: "/" # folder containing global.json
+    schedule:
+      interval: "weekly"
+```
 
 ### Auto-Merge for Minor/Patch
 
